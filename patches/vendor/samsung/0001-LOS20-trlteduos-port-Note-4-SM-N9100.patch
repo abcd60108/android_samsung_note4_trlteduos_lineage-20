@@ -1,0 +1,22 @@
+From 28fdf9e9b5c730c09719d546a3e46f0cd61aff51 Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Mon, 7 Dec 2026 22:48:51 +0800
+Subject: [PATCH] LOS20 trlteduos port (Note 4 SM-N9100)
+
+---
+ trlte-common/trlte-common-vendor.mk | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/trlte-common/trlte-common-vendor.mk b/trlte-common/trlte-common-vendor.mk
+index 766d681..f986128 100644
+--- a/trlte-common/trlte-common-vendor.mk
++++ b/trlte-common/trlte-common-vendor.mk
+@@ -392,5 +392,4 @@ PRODUCT_COPY_FILES += \
+     vendor/samsung/trlte-common/proprietary/vendor/lib/rfsa/adsp/libadsp_fd_skel.so:system/vendor/lib/rfsa/adsp/libadsp_fd_skel.so
+ 
+ PRODUCT_PACKAGES += \
+-    libtime_genoff \
+     com.qualcomm.location
+-- 
+2.47.3
+

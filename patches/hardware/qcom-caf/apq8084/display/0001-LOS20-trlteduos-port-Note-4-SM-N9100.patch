@@ -1,0 +1,145 @@
+From 8dea60301bf929b5505443ed835ce6bb50c8fc45 Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Mon, 7 Dec 2026 22:48:51 +0800
+Subject: [PATCH] LOS20 trlteduos port (Note 4 SM-N9100)
+
+---
+ libhwcomposer/Android.mk          |  7 +++----
+ libhwcomposer/hwc_dump_layers.cpp |  4 ++--
+ libhwcomposer/hwc_qclient.cpp     | 12 ++++++++++--
+ libhwcomposer/hwc_qclient.h       |  6 +++++-
+ 4 files changed, 20 insertions(+), 9 deletions(-)
+
+diff --git a/libhwcomposer/Android.mk b/libhwcomposer/Android.mk
+index 06defed..a7e0bb0 100644
+--- a/libhwcomposer/Android.mk
++++ b/libhwcomposer/Android.mk
+@@ -6,15 +6,14 @@ LOCAL_MODULE                  := hwcomposer.$(TARGET_BOARD_PLATFORM)
+ LOCAL_MODULE_RELATIVE_PATH    := hw
+ LOCAL_VENDOR_MODULE           := true
+ LOCAL_MODULE_TAGS             := optional
+-LOCAL_STATIC_LIBRARIES        += libskia_renderengine
+ LOCAL_SHARED_LIBRARIES        := $(common_libs) libEGL liboverlay \
+                                  libhdmi libqdutils libhardware_legacy \
+                                  libdl libmemalloc libqservice libsync \
+-                                 libbinder libmedia libvirtual \
+-                                 libnativewindow libGLESv2 libpng libskqp_app
++                                 libbinder libvirtual \
++                                 libnativewindow libGLESv2
+ 
+ ifeq ($(TARGET_USES_QCOM_BSP),true)
+-LOCAL_SHARED_LIBRARIES += libhwui
++# libhwui not vendor-available on A13
+ ifeq ($(GET_DISPLAY_SECURE_STATUS_FROM_HWC),true)
+     LOCAL_CFLAGS += -DGET_DISPLAY_SECURE_STATUS_FROM_HWC
+ endif
+diff --git a/libhwcomposer/hwc_dump_layers.cpp b/libhwcomposer/hwc_dump_layers.cpp
+index d63fb26..75590c1 100644
+--- a/libhwcomposer/hwc_dump_layers.cpp
++++ b/libhwcomposer/hwc_dump_layers.cpp
+@@ -36,7 +36,7 @@
+ #include <cutils/log.h>
+ #include <sys/stat.h>
+ #include <comptype.h>
+-#ifdef QTI_BSP
++#if defined(QTI_BSP) && defined(HWC_DUMP_PNG)
+ #include <SkBitmap.h>
+ #include <SkImageEncoder.h>
+ #endif
+@@ -310,7 +310,7 @@ void HwcDebug::dumpLayer(size_t layerIndex, hwc_layer_1_t hwLayers[])
+     }
+ 
+     getHalPixelFormatStr(hnd->format, pixFormatStr);
+-#ifdef QTI_BSP
++#if defined(QTI_BSP) && defined(HWC_DUMP_PNG)
+     if (needDumpPng && hnd->base) {
+         bool bResult = false;
+         char dumpFilename[PATH_MAX];
+diff --git a/libhwcomposer/hwc_qclient.cpp b/libhwcomposer/hwc_qclient.cpp
+index 44f1ae5..68423f6 100644
+--- a/libhwcomposer/hwc_qclient.cpp
++++ b/libhwcomposer/hwc_qclient.cpp
+@@ -27,6 +27,7 @@
+  * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
++#include <binder/Parcel.h>
+ #include <hwc_qclient.h>
+ #include <IQService.h>
+ #include <hwc_utils.h>
+@@ -41,8 +42,11 @@ using namespace qhwc;
+ namespace qClient {
+ 
+ // ----------------------------------------------------------------------------
+-QClient::QClient(hwc_context_t *ctx) : mHwcContext(ctx),
+-        mMPDeathNotifier(new MPDeathNotifier(ctx))
++QClient::QClient(hwc_context_t *ctx) : mHwcContext(ctx)
++#ifdef HWC_MEDIA_DEATH_NOTIFIER
++        , mMPDeathNotifier(new MPDeathNotifier(ctx))
++#endif
++
+ {
+     ALOGD_IF(QCLIENT_DEBUG, "QClient Constructor invoked");
+ }
+@@ -56,7 +60,9 @@ static void securing(hwc_context_t *ctx, uint32_t startEnd) {
+     Locker::Autolock _sl(ctx->mDrawLock);
+     //The only way to make this class in this process subscribe to media
+     //player's death.
++#ifdef HWC_MEDIA_DEATH_NOTIFIER
+     IMediaDeathNotifier::getMediaPlayerService();
++#endif
+ 
+     ctx->mSecuring = startEnd;
+     //We're done securing
+@@ -76,6 +82,7 @@ static void unsecuring(hwc_context_t *ctx, uint32_t startEnd) {
+         ctx->proc->invalidate(ctx->proc);
+ }
+ 
++#ifdef HWC_MEDIA_DEATH_NOTIFIER
+ void QClient::MPDeathNotifier::died() {
+     Locker::Autolock _sl(mHwcContext->mDrawLock);
+     ALOGD_IF(QCLIENT_DEBUG, "Media Player died");
+@@ -84,6 +91,7 @@ void QClient::MPDeathNotifier::died() {
+     if(mHwcContext->proc)
+         mHwcContext->proc->invalidate(mHwcContext->proc);
+ }
++#endif
+ 
+ static android::status_t screenRefresh(hwc_context_t *ctx) {
+     status_t result = NO_INIT;
+diff --git a/libhwcomposer/hwc_qclient.h b/libhwcomposer/hwc_qclient.h
+index d955377..d008564 100644
+--- a/libhwcomposer/hwc_qclient.h
++++ b/libhwcomposer/hwc_qclient.h
+@@ -34,7 +34,9 @@
+ #include <sys/types.h>
+ #include <cutils/log.h>
+ #include <binder/IServiceManager.h>
++#ifdef HWC_MEDIA_DEATH_NOTIFIER
+ #include <media/IMediaDeathNotifier.h>
++#endif
+ #include <IQClient.h>
+ 
+ struct hwc_context_t;
+@@ -53,15 +55,17 @@ public:
+ 
+ private:
+     //Notifies of Media Player death
++#ifdef HWC_MEDIA_DEATH_NOTIFIER
+     class MPDeathNotifier : public android::IMediaDeathNotifier {
+     public:
+         MPDeathNotifier(hwc_context_t* ctx) : mHwcContext(ctx){}
+         virtual void died();
+         hwc_context_t *mHwcContext;
+     };
++    const android::sp<android::IMediaDeathNotifier> mMPDeathNotifier;
++#endif
+ 
+     hwc_context_t *mHwcContext;
+-    const android::sp<android::IMediaDeathNotifier> mMPDeathNotifier;
+ };
+ }; // namespace qClient
+ #endif // ANDROID_QCLIENT_H
+-- 
+2.47.3
+

@@ -1,0 +1,22 @@
+From 6cbf575dd7a500ad1545227ad9317e4f01a3ef86 Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Mon, 7 Dec 2026 22:48:51 +0800
+Subject: [PATCH] LOS20 trlteduos port (Note 4 SM-N9100)
+
+---
+ legacy-common/file.te | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/legacy-common/file.te b/legacy-common/file.te
+index fd0ce04..9330753 100644
+--- a/legacy-common/file.te
++++ b/legacy-common/file.te
+@@ -1,2 +1,5 @@
+ type debugfs_rmt, debugfs_type, fs_type;
+ type sysfs_runtime_status, sysfs_type, fs_type;
++
++# LOS20 port: type removed from platform policy in Android 13
++type sysfs_disk_stat, sysfs_type, fs_type;
+-- 
+2.47.3
+

@@ -1,0 +1,35 @@
+From 0c9f2d1efe506eb5cce4b6e75e856b8bd114ce46 Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Tue, 8 Dec 2026 00:52:06 +0800
+Subject: [PATCH 2/2] sepolicy: label cbd at /system/vendor path (enforcing)
+
+---
+ sepolicy/cbd.te        | 2 +-
+ sepolicy/file_contexts | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/sepolicy/cbd.te b/sepolicy/cbd.te
+index f0bed95..f920e31 100644
+--- a/sepolicy/cbd.te
++++ b/sepolicy/cbd.te
+@@ -1,6 +1,6 @@
+ # modem daemon sec label
+ type cbd, domain;
+-type cbd_exec, exec_type, file_type;
++type cbd_exec, exec_type, vendor_file_type, file_type;
+ 
+ net_domain(cbd);
+ init_daemon_domain(cbd);
+diff --git a/sepolicy/file_contexts b/sepolicy/file_contexts
+index a33ba3a..842ea49 100755
+--- a/sepolicy/file_contexts
++++ b/sepolicy/file_contexts
+@@ -1,4 +1,4 @@
+ # cbd
+-/vendor/bin/cbd               u:object_r:cbd_exec:s0
++/(vendor|system/vendor)/bin/cbd   u:object_r:cbd_exec:s0
+ 
+ /dev/gsm_.*             u:object_r:radio_device:s0
+-- 
+2.47.3
+

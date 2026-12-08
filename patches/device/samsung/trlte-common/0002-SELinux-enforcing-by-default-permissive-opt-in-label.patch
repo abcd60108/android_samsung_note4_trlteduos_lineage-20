@@ -1,0 +1,42 @@
+From e00f18a2b53b4ea6bd9189380d98cd72708a74db Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Tue, 8 Dec 2026 00:52:06 +0800
+Subject: [PATCH 2/2] SELinux enforcing by default (permissive opt-in), label
+ HIDL clearkey
+
+---
+ BoardConfigCommon.mk          | 4 ++++
+ sepolicy/vendor/file_contexts | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/BoardConfigCommon.mk b/BoardConfigCommon.mk
+index 451ea98..1c9fe4d 100644
+--- a/BoardConfigCommon.mk
++++ b/BoardConfigCommon.mk
+@@ -117,7 +117,11 @@ BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
+ TARGET_KERNEL_CONFIG := apq8084_sec_defconfig
+ TARGET_KERNEL_SELINUX_CONFIG := selinux_defconfig
+ TARGET_KERNEL_SOURCE := kernel/samsung/apq8084
++# SELinux is enforcing by default (LOS20 port). Build the permissive fallback with
++# TRLTE_SELINUX_PERMISSIVE=true in the environment.
++ifeq ($(TRLTE_SELINUX_PERMISSIVE),true)
+ BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
++endif
+ BOARD_RAMDISK_OFFSET     := 0x02600000
+ BOARD_KERNEL_TAGS_OFFSET := 0x02400000
+ BOARD_SECOND_OFFSET      := 0x00f00000
+diff --git a/sepolicy/vendor/file_contexts b/sepolicy/vendor/file_contexts
+index 1a129d8..fc0078e 100644
+--- a/sepolicy/vendor/file_contexts
++++ b/sepolicy/vendor/file_contexts
+@@ -43,6 +43,7 @@
+ /tombstones(/.*)?                                       u:object_r:firmware_file:s0
+ 
+ # hals
++/(vendor|system/vendor)/bin/hw/android\.hardware\.drm@1\.[0-4]-service\.clearkey                  u:object_r:hal_drm_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.0-service\.apq8084 u:object_r:hal_fingerprint_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.sensors@1\.0-service\.samsung8084             u:object_r:hal_sensors_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software             u:object_r:hal_gatekeeper_default_exec:s0
+-- 
+2.47.3
+

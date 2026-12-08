@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DRAFT, untested. Place in .repo/local_manifests/ of a lineage-20.0 checkout.
+     Repos marked TODO-PORT have no lineage-20 branch; they start from 19.1 and need porting. -->
+<manifest>
+  <!-- keep the qcom-caf_common linkfile override from apq8084/local_manifests lineage-19.1 (adds apq8084 + msm8974 os_pickup) -->
+  <project name="LineageOS/android_device_samsung_qcom-common" path="device/samsung/qcom-common" remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_hardware_samsung" path="hardware/samsung" remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_hardware_sony_timekeep" path="hardware/sony/timekeep" remote="github" revision="lineage-20" />
+  <project name="LineageOS/android_system_tools_dtbtool" path="system/tools/dtbtool" remote="github" revision="lineage-18.1" />
+  <project name="LineageOS/android_device_qcom_sepolicy" path="device/qcom/sepolicy-legacy-um" remote="github" revision="lineage-20.0-legacy-um" /> <!-- TODO-PORT: trees use apq8084 lineage-19.1-legacy -->
+  <project name="LineageOS/android_hardware_qcom_audio" path="hardware/qcom-caf/apq8084/audio" remote="github" revision="lineage-18.1-caf-apq8084" /> <!-- TODO-PORT -->
+  <project name="apq8084/android_hardware_qcom_display" path="hardware/qcom-caf/apq8084/display" remote="github" revision="lineage-19.1-caf-apq8084" /> <!-- TODO-PORT -->
+  <project name="apq8084/android_hardware_qcom_media" path="hardware/qcom-caf/apq8084/media" remote="github" revision="lineage-19.1-caf-apq8084" /> <!-- TODO-PORT -->
+  <project name="apq8084/android_device_samsung_trlte-common" path="device/samsung/trlte-common" remote="github" revision="lineage-19.1" /> <!-- TODO-PORT -->
+  <project name="apq8084/android_device_samsung_trlteduos" path="device/samsung/trlteduos" remote="github" revision="lineage-19.1" /> <!-- TODO-PORT -->
+  <project name="apq8084/proprietary_vendor_samsung" path="vendor/samsung" remote="github" revision="lineage-19.1" />
+  <project name="apq8084/android_kernel_samsung_apq8084" path="kernel/samsung/apq8084" remote="github" revision="bpf" /> <!-- eBPF backport, compiles (verified 2026-12-05) -->
+</manifest>

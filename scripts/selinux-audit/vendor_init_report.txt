@@ -1,0 +1,52 @@
+init.qcom.usb.rc | 44 | fs | mount | functionfs adb | - |  | None
+init.qcom.usb.rc | 54 | property:ro.baseband=mdm | setprop | persist.rmnet.mux | rmnet_mux_prop |  | False
+init.qcom.rc | 35 | early-init | mount | debugfs debugfs | - |  | None
+init.qcom.rc | 53 | fs | mount_all | /vendor/etc/fstab.qcom | - |  | None
+init.qcom.rc | 60 | fs | mount | ext4 /dev/block/platform/msm_sdcc.1/by-name/persist | - |  | None
+init.qcom.rc | 61 | fs | restorecon_recursive | /persist | - |  | None
+init.qcom.rc | 64 | fs | mount | ext4 /dev/block/platform/msm_sdcc.1/by-name/efs | - |  | None
+init.qcom.rc | 67 | fs | restorecon_recursive | /efs | - |  | None
+init.qcom.rc | 69 | fs | mkdir | /persdata | None |  | False
+init.qcom.rc | 70 | fs | mkdir | /persdata/absolute | None |  | False
+init.qcom.rc | 74 | fs | mount | ext4 /dev/block/platform/msm_sdcc.1/by-name/persdata | - |  | None
+init.qcom.rc | 76 | fs | chown | /persdata | None |  | False
+init.qcom.rc | 77 | fs | chmod | /persdata | None |  | False
+init.qcom.rc | 78 | fs | chown | /persdata/absolute | None |  | False
+init.qcom.rc | 79 | fs | chmod | /persdata/absolute | None |  | False
+init.qcom.rc | 93 | post-fs | rm | /data/dalvik-cache/arm/system@framework@boot-telephony-common.art | - |  | None
+init.qcom.rc | 94 | post-fs | rm | /data/dalvik-cache/arm/system@framework@boot-telephony-common.vdex | - |  | None
+init.qcom.rc | 95 | post-fs | rm | /data/dalvik-cache/arm/system@framework@boot-telephony-common.oat | - |  | None
+init.qcom.rc | 117 | post-fs-data | rm | /data/dalvik-cache/arm/system@framework@boot-telephony-common.art | - |  | None
+init.qcom.rc | 118 | post-fs-data | rm | /data/dalvik-cache/arm/system@framework@boot-telephony-common.vdex | - |  | None
+init.qcom.rc | 119 | post-fs-data | rm | /data/dalvik-cache/arm/system@framework@boot-telephony-common.oat | - |  | None
+init.qcom.rc | 126 | post-fs-data | rm | /data/system/perfd/default_values | - |  | None
+init.qcom.rc | 272 | post-fs-data | mkdir | /data/misc/radio | radio_core_data_file |  | False
+init.qcom.rc | 273 | post-fs-data | mkdir | /data/misc/radio/hatp | radio_core_data_file |  | False
+init.qcom.rc | 324 | post-fs-data | write | /data/.psm.info | system_data_file |  | False
+init.qcom.rc | 333 | post-fs-data | symlink | /data/data/com.android.shell/files/bugreports /data/bugreports | - |  | None
+init.qcom.rc | 351 | post-fs-data | rm | /data/data/com.android.providers.telephony/databases | - |  | None
+init.qcom.rc | 352 | post-fs-data | rm | /data/data/com.android.providers.telephony/shared_prefs | - |  | None
+init.qcom.rc | 459 | boot | chmod | /system/bin/usbhub | system_file |  | False
+init.qcom.rc | 460 | boot | chmod | /system/bin/usbhub_init | system_file |  | False
+init.qcom.rc | 463 | boot | chmod | /system/bin/ip | system_file |  | False
+init.qcom.rc | 475 | boot | symlink | /dev/graphics/fb1 /dev/graphics/hdmi | - |  | None
+init.qcom.rc | 784 | boot | chown | /system/etc/param.dat | system_file |  | False
+init.qcom.rc | 785 | boot | chown | /system/etc/alp_cal.dat | system_file |  | False
+init.qcom.rc | 786 | boot | chown | /system/etc/calib_SI_matrix_data_file.dat | system_file |  | False
+init.qcom.rc | 898 | boot | write | /proc/sys/kernel/sched_upmigrate | proc |  | False
+init.qcom.rc | 899 | boot | write | /proc/sys/kernel/sched_downmigrate | proc |  | False
+init.qcom.rc | 900 | boot | write | /proc/sys/kernel/sched_boost | proc |  | False
+init.qcom.rc | 901 | boot | write | /proc/sys/kernel/sched_upmigrate_min_nice | proc |  | False
+init.qcom.rc | 1063 | boot | symlink | /dev/pn547 /dev/pn544 | - |  | None
+init.qcom.rc | 1064 | boot | symlink | /dev/pn547 /dev/pn54x | - |  | None
+init.qcom.rc | 1117 | boot | mkdir | /data/misc/radio/hatp | radio_core_data_file |  | False
+init.qcom.rc | 1301 | property:crypto.driver.load=1 | insmod | /system/lib/modules/qce.ko | - |  | None
+init.qcom.rc | 1302 | property:crypto.driver.load=1 | insmod | /system/lib/modules/qcedev.ko | - |  | None
+init.qcom.rc | 1305 | property:crypto.driver.load=0 | exec | /system/bin/rmmod qcedev.ko | - |  | None
+init.qcom.rc | 1306 | property:crypto.driver.load=0 | exec | /system/bin/rmmod qce.ko | - |  | None
+init.qcom.rc | 1312 | property:sys.boot_completed=1 | swapon_all | /vendor/etc/fstab.qcom | - |  | None
+init.qcom.rc | 1342 | property:sys.boot_completed=1 | symlink | /data/user_de/0/com.android.providers.telephony/databases /data/data/com.android.providers.telephony/databases | - |  | None
+init.qcom.rc | 1343 | property:sys.boot_completed=1 | symlink | /data/user_de/0/com.android.providers.telephony/shared_prefs /data/data/com.android.providers.telephony/shared_prefs | - |  | None
+init.qcom.rc | 1391 | property:apexd.status=ready | mount | none /system/etc/swcodec/ld.config.txt | - |  | None
+init.qcom.power.rc | 3 | fs | symlink | /dev/block/platform/${ro.boot.bootdevice} /dev/block/bootdevice | - |  | None
+checked 1119 denied 21

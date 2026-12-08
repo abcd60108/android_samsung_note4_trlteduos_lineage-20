@@ -1,0 +1,25 @@
+From cf503b4f63c6550e2f0231aa98e7d00158b5b9d9 Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Mon, 7 Dec 2026 22:48:51 +0800
+Subject: [PATCH 1/2] LOS20 trlteduos port (Note 4 SM-N9100)
+
+---
+ lineage_trlteduos.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lineage_trlteduos.mk b/lineage_trlteduos.mk
+index 1c9988d..174e6f0 100755
+--- a/lineage_trlteduos.mk
++++ b/lineage_trlteduos.mk
+@@ -14,7 +14,7 @@
+ # limitations under the License.
+ 
+ # Inherit from those products. Most specific first.
+-$(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_m.mk
++$(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_m.mk)
+ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+ 
+ # Inherit common LineageOS phone.
+-- 
+2.47.3
+

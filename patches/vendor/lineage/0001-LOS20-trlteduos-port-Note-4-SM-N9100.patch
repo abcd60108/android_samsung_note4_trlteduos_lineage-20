@@ -1,0 +1,27 @@
+From 1256f496f2b980ff4640dbae575e6b48ab373e9d Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Mon, 7 Dec 2026 22:48:51 +0800
+Subject: [PATCH] LOS20 trlteduos port (Note 4 SM-N9100)
+
+Change-Id: I619003d8a3ff18c14ab1e7c081b2b4e2f56f7bab
+---
+ build/core/vendor/qcom_boards.mk | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/build/core/vendor/qcom_boards.mk b/build/core/vendor/qcom_boards.mk
+index 33b6ecb..3f46856 100644
+--- a/build/core/vendor/qcom_boards.mk
++++ b/build/core/vendor/qcom_boards.mk
+@@ -16,6 +16,9 @@ PARROT := parrot #SM6450
+ KALAMA := kalama #SM8550
+ 
+ # UM Family
++# Legacy B family (Note 4 port)
++QCOM_BOARD_PLATFORMS += apq8084
++
+ QCOM_BOARD_PLATFORMS += msm8937
+ QCOM_BOARD_PLATFORMS += msm8953
+ QCOM_BOARD_PLATFORMS += msm8996
+-- 
+2.47.3
+

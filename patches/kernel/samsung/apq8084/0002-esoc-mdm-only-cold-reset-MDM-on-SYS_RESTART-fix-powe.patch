@@ -1,0 +1,51 @@
+From de1837d128fe1f9a30569c53c6f08edceee56ca2 Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Tue, 8 Dec 2026 00:52:06 +0800
+Subject: [PATCH 2/2] esoc: mdm: only cold-reset MDM on SYS_RESTART (fix
+ power-off drain); selinux: genfs labeling for bpffs
+
+---
+ drivers/esoc/esoc-mdm-drv.c | 12 ++++++++++--
+ security/selinux/hooks.c    |  3 ++-
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/esoc/esoc-mdm-drv.c b/drivers/esoc/esoc-mdm-drv.c
+index e2d188f6..c3453d17 100644
+--- a/drivers/esoc/esoc-mdm-drv.c
++++ b/drivers/esoc/esoc-mdm-drv.c
+@@ -51,8 +51,16 @@ static int esoc_msm_restart_handler(struct notifier_block *nb,
+ 	struct esoc_clink *esoc_clink = mdm_drv->esoc_clink;
+ 	const struct esoc_clink_ops const *clink_ops = esoc_clink->clink_ops;
+ 
+-	dev_dbg(&esoc_clink->dev, "Notifying esoc of cold reboot\n");
+-	clink_ops->notify(ESOC_PRIMARY_REBOOT, esoc_clink);
++	/*
++	 * Only cold reset the external modem when the system is restarting.
++	 * Cold resetting it in the power-off flow powers the MDM back on
++	 * after the AP has shut down, which drains the battery while the
++	 * phone is "off" (restores CAF commit 31fbe88ed041 / cm-14.1 behaviour).
++	 */
++	if (action == SYS_RESTART) {
++		dev_dbg(&esoc_clink->dev, "Notifying esoc of cold reboot\n");
++		clink_ops->notify(ESOC_PRIMARY_REBOOT, esoc_clink);
++	}
+ 	return NOTIFY_OK;
+ }
+ static void mdm_handle_clink_evt(enum esoc_evt evt,
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 59950766..6161f68d 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -698,7 +698,8 @@ static int selinux_set_mnt_opts(struct super_block *sb,
+ 	if (!strcmp(sb->s_type->name, "debugfs") ||
+ 	    !strcmp(sb->s_type->name, "tracefs") ||
+ 	    !strcmp(sb->s_type->name, "sysfs") ||
+-	    !strcmp(sb->s_type->name, "pstore"))
++	    !strcmp(sb->s_type->name, "pstore") ||
++	    !strcmp(sb->s_type->name, "bpf"))
+ 		sbsec->flags |= SE_SBGENFS;
+ 
+ 	/* Determine the labeling behavior to use for this filesystem type. */
+-- 
+2.47.3
+

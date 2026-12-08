@@ -1,0 +1,281 @@
+From b877bee2113700b3adbab58707f3ffb58832a7da Mon Sep 17 00:00:00 2001
+From: note4-port <note4-port@localhost>
+Date: Mon, 7 Dec 2026 22:48:51 +0800
+Subject: [PATCH] LOS20 trlteduos port (Note 4 SM-N9100)
+
+Change-Id: Id61d4adc6687c1f68e78b68b239c75a50c6b0bdf
+---
+ wifi/1.0-legacy/Android.mk           |  2 +-
+ wifi/1.0-legacy/hidl_struct_util.cpp | 30 ++++++++++++++++++++++++++++
+ wifi/1.0-legacy/service.cpp          |  2 ++
+ 3 files changed, 33 insertions(+), 1 deletion(-)
+
+diff --git a/wifi/1.0-legacy/Android.mk b/wifi/1.0-legacy/Android.mk
+index 96e8a1b..ff734c4 100644
+--- a/wifi/1.0-legacy/Android.mk
++++ b/wifi/1.0-legacy/Android.mk
+@@ -40,7 +40,7 @@ ifdef WIFI_AVOID_IFACE_RESET_MAC_CHANGE
+ LOCAL_CPPFLAGS += -DWIFI_AVOID_IFACE_RESET_MAC_CHANGE
+ endif
+ # Allow implicit fallthroughs in wifi_legacy_hal.cpp until they are fixed.
+-LOCAL_CFLAGS += -Wno-error=implicit-fallthrough
++LOCAL_CFLAGS += -Wno-error=implicit-fallthrough -Wno-error=switch -Wno-return-type -Wno-error=return-type
+ LOCAL_SRC_FILES := \
+     hidl_struct_util.cpp \
+     hidl_sync_util.cpp \
+diff --git a/wifi/1.0-legacy/hidl_struct_util.cpp b/wifi/1.0-legacy/hidl_struct_util.cpp
+index ad2fdb2..61c8774 100644
+--- a/wifi/1.0-legacy/hidl_struct_util.cpp
++++ b/wifi/1.0-legacy/hidl_struct_util.cpp
+@@ -280,6 +280,7 @@ legacy_hal::wifi_power_scenario convertHidlTxPowerScenarioToLegacy(
+             return legacy_hal::WIFI_POWER_SCENARIO_VOICE_CALL;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::wifi_power_scenario convertHidlTxPowerScenarioToLegacy_1_2(
+@@ -299,6 +300,7 @@ legacy_hal::wifi_power_scenario convertHidlTxPowerScenarioToLegacy_1_2(
+             return legacy_hal::WIFI_POWER_SCENARIO_ON_BODY_CELL_ON;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::wifi_latency_mode convertHidlLatencyModeToLegacy(
+@@ -310,6 +312,7 @@ legacy_hal::wifi_latency_mode convertHidlLatencyModeToLegacy(
+             return legacy_hal::WIFI_LATENCY_MODE_LOW;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ bool convertLegacyWifiMacInfoToHidl(
+@@ -427,6 +430,7 @@ uint8_t convertHidlGscanReportEventFlagToLegacy(
+             return REPORT_EVENTS_NO_BATCH;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ StaScanDataFlagMask convertLegacyGscanDataFlagToHidl(uint8_t legacy_flag) {
+@@ -472,6 +476,7 @@ legacy_hal::wifi_band convertHidlWifiBandToLegacy(V1_0::WifiBand band) {
+             return legacy_hal::WIFI_BAND_ABG_WITH_DFS;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ bool convertHidlGscanParamsToLegacy(
+@@ -690,6 +695,7 @@ WifiDebugTxPacketFate convertLegacyDebugTxPacketFateToHidl(
+             return WifiDebugTxPacketFate::DRV_DROP_OTHER;
+     };
+     CHECK(false) << "Unknown legacy fate type: " << fate;
++    __builtin_unreachable();
+ }
+ 
+ WifiDebugRxPacketFate convertLegacyDebugRxPacketFateToHidl(
+@@ -719,6 +725,7 @@ WifiDebugRxPacketFate convertLegacyDebugRxPacketFateToHidl(
+             return WifiDebugRxPacketFate::DRV_DROP_OTHER;
+     };
+     CHECK(false) << "Unknown legacy fate type: " << fate;
++    __builtin_unreachable();
+ }
+ 
+ WifiDebugPacketFateFrameType convertLegacyDebugPacketFateFrameTypeToHidl(
+@@ -732,6 +739,7 @@ WifiDebugPacketFateFrameType convertLegacyDebugPacketFateFrameTypeToHidl(
+             return WifiDebugPacketFateFrameType::MGMT_80211;
+     };
+     CHECK(false) << "Unknown legacy frame type: " << type;
++    __builtin_unreachable();
+ }
+ 
+ bool convertLegacyDebugPacketFateFrameToHidl(
+@@ -969,6 +977,7 @@ legacy_hal::fw_roaming_state_t convertHidlRoamingStateToLegacy(
+             return legacy_hal::ROAMING_DISABLE;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::NanMatchAlg convertHidlNanMatchAlgToLegacy(NanMatchAlg type) {
+@@ -981,6 +990,7 @@ legacy_hal::NanMatchAlg convertHidlNanMatchAlgToLegacy(NanMatchAlg type) {
+             return legacy_hal::NAN_MATCH_ALG_MATCH_NEVER;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::NanPublishType convertHidlNanPublishTypeToLegacy(
+@@ -994,6 +1004,7 @@ legacy_hal::NanPublishType convertHidlNanPublishTypeToLegacy(
+             return legacy_hal::NAN_PUBLISH_TYPE_UNSOLICITED_SOLICITED;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::NanTxType convertHidlNanTxTypeToLegacy(NanTxType type) {
+@@ -1004,6 +1015,7 @@ legacy_hal::NanTxType convertHidlNanTxTypeToLegacy(NanTxType type) {
+             return legacy_hal::NAN_TX_TYPE_UNICAST;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::NanSubscribeType convertHidlNanSubscribeTypeToLegacy(
+@@ -1015,6 +1027,7 @@ legacy_hal::NanSubscribeType convertHidlNanSubscribeTypeToLegacy(
+             return legacy_hal::NAN_SUBSCRIBE_TYPE_ACTIVE;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::NanSRFType convertHidlNanSrfTypeToLegacy(NanSrfType type) {
+@@ -1025,6 +1038,7 @@ legacy_hal::NanSRFType convertHidlNanSrfTypeToLegacy(NanSrfType type) {
+             return legacy_hal::NAN_SRF_ATTR_PARTIAL_MAC_ADDR;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::NanDataPathChannelCfg convertHidlNanDataPathChannelCfgToLegacy(
+@@ -1038,6 +1052,7 @@ legacy_hal::NanDataPathChannelCfg convertHidlNanDataPathChannelCfgToLegacy(
+             return legacy_hal::NAN_DP_FORCE_CHANNEL_SETUP;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ NanStatusType convertLegacyNanStatusTypeToHidl(legacy_hal::NanStatusType type) {
+@@ -1070,6 +1085,7 @@ NanStatusType convertLegacyNanStatusTypeToHidl(legacy_hal::NanStatusType type) {
+             return NanStatusType::UNSUPPORTED_CONCURRENCY_NAN_DISABLED;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ void convertToWifiNanStatus(legacy_hal::NanStatusType type, const char* str,
+@@ -2225,6 +2241,7 @@ legacy_hal::wifi_rtt_type convertHidlRttTypeToLegacy(RttType type) {
+             return legacy_hal::RTT_TYPE_2_SIDED;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ RttType convertLegacyRttTypeToHidl(legacy_hal::wifi_rtt_type type) {
+@@ -2235,6 +2252,7 @@ RttType convertLegacyRttTypeToHidl(legacy_hal::wifi_rtt_type type) {
+             return RttType::TWO_SIDED;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::rtt_peer_type convertHidlRttPeerTypeToLegacy(RttPeerType type) {
+@@ -2251,6 +2269,7 @@ legacy_hal::rtt_peer_type convertHidlRttPeerTypeToLegacy(RttPeerType type) {
+             return legacy_hal::RTT_PEER_NAN;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::wifi_channel_width convertHidlWifiChannelWidthToLegacy(
+@@ -2274,6 +2293,7 @@ legacy_hal::wifi_channel_width convertHidlWifiChannelWidthToLegacy(
+             return legacy_hal::WIFI_CHAN_WIDTH_INVALID;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ WifiChannelWidthInMhz convertLegacyWifiChannelWidthToHidl(
+@@ -2294,9 +2314,11 @@ WifiChannelWidthInMhz convertLegacyWifiChannelWidthToHidl(
+         case legacy_hal::WIFI_CHAN_WIDTH_10:
+             return WifiChannelWidthInMhz::WIDTH_10;
+         case legacy_hal::WIFI_CHAN_WIDTH_INVALID:
++        default:
+             return WifiChannelWidthInMhz::WIDTH_INVALID;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::wifi_rtt_preamble convertHidlRttPreambleToLegacy(RttPreamble type) {
+@@ -2311,6 +2333,7 @@ legacy_hal::wifi_rtt_preamble convertHidlRttPreambleToLegacy(RttPreamble type) {
+             return legacy_hal::WIFI_RTT_PREAMBLE_HE;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ RttPreamble convertLegacyRttPreambleToHidl(legacy_hal::wifi_rtt_preamble type) {
+@@ -2325,6 +2348,7 @@ RttPreamble convertLegacyRttPreambleToHidl(legacy_hal::wifi_rtt_preamble type) {
+             return RttPreamble::HE;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::wifi_rtt_bw convertHidlRttBwToLegacy(RttBw type) {
+@@ -2343,6 +2367,7 @@ legacy_hal::wifi_rtt_bw convertHidlRttBwToLegacy(RttBw type) {
+             return legacy_hal::WIFI_RTT_BW_160;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ RttBw convertLegacyRttBwToHidl(legacy_hal::wifi_rtt_bw type) {
+@@ -2361,6 +2386,7 @@ RttBw convertLegacyRttBwToHidl(legacy_hal::wifi_rtt_bw type) {
+             return RttBw::BW_160MHZ;
+     };
+     CHECK(false) << "Unknown legacy type: " << type;
++    __builtin_unreachable();
+ }
+ 
+ legacy_hal::wifi_motion_pattern convertHidlRttMotionPatternToLegacy(
+@@ -2374,6 +2400,7 @@ legacy_hal::wifi_motion_pattern convertHidlRttMotionPatternToLegacy(
+             return legacy_hal::WIFI_MOTION_UNKNOWN;
+     };
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ 
+ WifiRatePreamble convertLegacyWifiRatePreambleToHidl(uint8_t preamble) {
+@@ -2392,6 +2419,7 @@ WifiRatePreamble convertLegacyWifiRatePreambleToHidl(uint8_t preamble) {
+             return WifiRatePreamble::RESERVED;
+     };
+     CHECK(false) << "Unknown legacy preamble: " << preamble;
++    __builtin_unreachable();
+ }
+ 
+ WifiRateNss convertLegacyWifiRateNssToHidl(uint8_t nss) {
+@@ -2449,6 +2477,7 @@ RttStatus convertLegacyRttStatusToHidl(legacy_hal::wifi_rtt_status status) {
+             return RttStatus::FAILURE;  // TODO: add HIDL enumeration
+     };
+     CHECK(false) << "Unknown legacy status: " << status;
++    __builtin_unreachable();
+ }
+ 
+ bool convertHidlWifiChannelInfoToLegacy(
+@@ -2730,6 +2759,7 @@ legacy_hal::wifi_interface_type convertHidlIfaceTypeToLegacy(
+             return legacy_hal::WIFI_INTERFACE_TYPE_NAN;
+     }
+     CHECK(false);
++    __builtin_unreachable();
+ }
+ }  // namespace hidl_struct_util
+ }  // namespace implementation
+diff --git a/wifi/1.0-legacy/service.cpp b/wifi/1.0-legacy/service.cpp
+index 3f7f609..b250416 100644
+--- a/wifi/1.0-legacy/service.cpp
++++ b/wifi/1.0-legacy/service.cpp
+@@ -20,6 +20,8 @@
+ #include <utils/Looper.h>
+ #include <utils/StrongPointer.h>
+ 
++#include <math.h>
++#undef NAN  // clashes with IfaceType::NAN in hidl types.h (LOS20 port)
+ #include "wifi.h"
+ #include "wifi_feature_flags.h"
+ #include "wifi_legacy_hal.h"
+-- 
+2.47.3
+
